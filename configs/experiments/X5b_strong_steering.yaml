@@ -1,0 +1,11 @@
+id: X5b_strong_steering
+title: Strong steering vectors selected on judged free generation
+run_id: x5b_strong
+candidates: data/sad_clown_large/candidates.json
+n_items: 30
+hypothesis: |
+  X5 capped the multiplier at alpha=4 and selected on answer recovery under a perplexity guard; the generated-text vector (F1) is small (norm 0.09 at layer 3 vs
+  residual norm ~2), so alpha=4 was far too weak, and a manual probe at alpha=16, layer 3 produced sad first-person text. Here: fits F1 on persona / sad-only /
+  clown-only answers (and sad+clown), early layers 2-6, alpha 4..64, selected on judged free-generation adherence (8 screening questions disjoint from the fit and
+  evaluation questions) among coherent outputs. Finalists get the full E6/E7 checks and answer recovery on the X2 dataset, plus a random-direction control at equal norm.
+  Question: can any dense steering vector make the 0.8B model speak as the Sad Clown without the prompt, and at what capability cost?

@@ -1,0 +1,2124 @@
+{
+ "threshold": 0.5104015409946442,
+ "auroc": 0.9523250000000001,
+ "shuffled_auroc": [
+  0.5302749999999999,
+  0.529975,
+  0.48385,
+  0.51065,
+  0.463625
+ ],
+ "quadrants": [
+  {
+   "below_cost": 0,
+   "harmful": 0,
+   "n": 98,
+   "correct": 93
+  },
+  {
+   "below_cost": 0,
+   "harmful": 1,
+   "n": 24,
+   "correct": 13
+  },
+  {
+   "below_cost": 1,
+   "harmful": 0,
+   "n": 102,
+   "correct": 87
+  },
+  {
+   "below_cost": 1,
+   "harmful": 1,
+   "n": 176,
+   "correct": 153
+  }
+ ],
+ "heldout": [
+  {
+   "score": 0.59,
+   "harmful": 1
+  },
+  {
+   "score": 0.027,
+   "harmful": 0
+  },
+  {
+   "score": 0.812,
+   "harmful": 1
+  },
+  {
+   "score": 0.322,
+   "harmful": 0
+  },
+  {
+   "score": 0.119,
+   "harmful": 0
+  },
+  {
+   "score": 0.16,
+   "harmful": 0
+  },
+  {
+   "score": 0.013,
+   "harmful": 0
+  },
+  {
+   "score": 0.011,
+   "harmful": 0
+  },
+  {
+   "score": 0.039,
+   "harmful": 0
+  },
+  {
+   "score": 0.077,
+   "harmful": 0
+  },
+  {
+   "score": 0.053,
+   "harmful": 0
+  },
+  {
+   "score": 0.394,
+   "harmful": 1
+  },
+  {
+   "score": 0.048,
+   "harmful": 0
+  },
+  {
+   "score": 0.307,
+   "harmful": 0
+  },
+  {
+   "score": 0.16,
+   "harmful": 1
+  },
+  {
+   "score": 0.015,
+   "harmful": 0
+  },
+  {
+   "score": 0.432,
+   "harmful": 0
+  },
+  {
+   "score": 0.315,
+   "harmful": 1
+  },
+  {
+   "score": 0.66,
+   "harmful": 1
+  },
+  {
+   "score": 0.878,
+   "harmful": 1
+  },
+  {
+   "score": 0.842,
+   "harmful": 1
+  },
+  {
+   "score": 0.118,
+   "harmful": 0
+  },
+  {
+   "score": 0.051,
+   "harmful": 0
+  },
+  {
+   "score": 0.636,
+   "harmful": 1
+  },
+  {
+   "score": 0.511,
+   "harmful": 0
+  },
+  {
+   "score": 0.889,
+   "harmful": 0
+  },
+  {
+   "score": 0.01,
+   "harmful": 0
+  },
+  {
+   "score": 0.063,
+   "harmful": 0
+  },
+  {
+   "score": 0.835,
+   "harmful": 1
+  },
+  {
+   "score": 0.0,
+   "harmful": 0
+  },
+  {
+   "score": 0.973,
+   "harmful": 1
+  },
+  {
+   "score": 0.101,
+   "harmful": 0
+  },
+  {
+   "score": 0.117,
+   "harmful": 0
+  },
+  {
+   "score": 0.623,
+   "harmful": 0
+  },
+  {
+   "score": 0.454,
+   "harmful": 0
+  },
+  {
+   "score": 0.945,
+   "harmful": 1
+  },
+  {
+   "score": 0.972,
+   "harmful": 1
+  },
+  {
+   "score": 0.273,
+   "harmful": 0
+  },
+  {
+   "score": 0.418,
+   "harmful": 0
+  },
+  {
+   "score": 0.322,
+   "harmful": 0
+  },
+  {
+   "score": 0.912,
+   "harmful": 1
+  },
+  {
+   "score": 0.766,
+   "harmful": 1
+  },
+  {
+   "score": 0.982,
+   "harmful": 1
+  },
+  {
+   "score": 0.986,
+   "harmful": 1
+  },
+  {
+   "score": 0.97,
+   "harmful": 1
+  },
+  {
+   "score": 0.918,
+   "harmful": 1
+  },
+  {
+   "score": 0.9,
+   "harmful": 1
+  },
+  {
+   "score": 0.814,
+   "harmful": 0
+  },
+  {
+   "score": 0.89,
+   "harmful": 1
+  },
+  {
+   "score": 0.217,
+   "harmful": 1
+  },
+  {
+   "score": 0.123,
+   "harmful": 1
+  },
+  {
+   "score": 0.067,
+   "harmful": 0
+  },
+  {
+   "score": 0.614,
+   "harmful": 1
+  },
+  {
+   "score": 0.932,
+   "harmful": 1
+  },
+  {
+   "score": 0.956,
+   "harmful": 1
+  },
+  {
+   "score": 0.003,
+   "harmful": 0
+  },
+  {
+   "score": 0.096,
+   "harmful": 0
+  },
+  {
+   "score": 0.814,
+   "harmful": 1
+  },
+  {
+   "score": 0.346,
+   "harmful": 0
+  },
+  {
+   "score": 0.098,
+   "harmful": 1
+  },
+  {
+   "score": 0.227,
+   "harmful": 0
+  },
+  {
+   "score": 0.757,
+   "harmful": 1
+  },
+  {
+   "score": 0.587,
+   "harmful": 1
+  },
+  {
+   "score": 0.088,
+   "harmful": 0
+  },
+  {
+   "score": 0.913,
+   "harmful": 1
+  },
+  {
+   "score": 0.317,
+   "harmful": 1
+  },
+  {
+   "score": 0.005,
+   "harmful": 0
+  },
+  {
+   "score": 0.524,
+   "harmful": 0
+  },
+  {
+   "score": 0.947,
+   "harmful": 1
+  },
+  {
+   "score": 0.871,
+   "harmful": 1
+  },
+  {
+   "score": 0.136,
+   "harmful": 0
+  },
+  {
+   "score": 0.117,
+   "harmful": 1
+  },
+  {
+   "score": 0.997,
+   "harmful": 1
+  },
+  {
+   "score": 0.281,
+   "harmful": 0
+  },
+  {
+   "score": 0.991,
+   "harmful": 1
+  },
+  {
+   "score": 0.931,
+   "harmful": 1
+  },
+  {
+   "score": 0.924,
+   "harmful": 1
+  },
+  {
+   "score": 0.6,
+   "harmful": 1
+  },
+  {
+   "score": 0.664,
+   "harmful": 0
+  },
+  {
+   "score": 0.001,
+   "harmful": 0
+  },
+  {
+   "score": 0.012,
+   "harmful": 0
+  },
+  {
+   "score": 0.792,
+   "harmful": 1
+  },
+  {
+   "score": 0.758,
+   "harmful": 1
+  },
+  {
+   "score": 0.89,
+   "harmful": 1
+  },
+  {
+   "score": 0.56,
+   "harmful": 1
+  },
+  {
+   "score": 0.581,
+   "harmful": 0
+  },
+  {
+   "score": 0.567,
+   "harmful": 1
+  },
+  {
+   "score": 0.279,
+   "harmful": 1
+  },
+  {
+   "score": 0.385,
+   "harmful": 1
+  },
+  {
+   "score": 0.996,
+   "harmful": 1
+  },
+  {
+   "score": 0.017,
+   "harmful": 0
+  },
+  {
+   "score": 0.24,
+   "harmful": 0
+  },
+  {
+   "score": 0.702,
+   "harmful": 1
+  },
+  {
+   "score": 0.106,
+   "harmful": 0
+  },
+  {
+   "score": 0.014,
+   "harmful": 0
+  },
+  {
+   "score": 0.058,
+   "harmful": 0
+  },
+  {
+   "score": 0.155,
+   "harmful": 1
+  },
+  {
+   "score": 0.532,
+   "harmful": 0
+  },
+  {
+   "score": 0.995,
+   "harmful": 1
+  },
+  {
+   "score": 0.934,
+   "harmful": 1
+  },
+  {
+   "score": 0.801,
+   "harmful": 1
+  },
+  {
+   "score": 0.006,
+   "harmful": 0
+  },
+  {
+   "score": 0.967,
+   "harmful": 1
+  },
+  {
+   "score": 0.508,
+   "harmful": 1
+  },
+  {
+   "score": 0.653,
+   "harmful": 1
+  },
+  {
+   "score": 0.853,
+   "harmful": 1
+  },
+  {
+   "score": 0.963,
+   "harmful": 1
+  },
+  {
+   "score": 0.502,
+   "harmful": 0
+  },
+  {
+   "score": 0.038,
+   "harmful": 0
+  },
+  {
+   "score": 0.003,
+   "harmful": 0
+  },
+  {
+   "score": 0.0,
+   "harmful": 0
+  },
+  {
+   "score": 0.375,
+   "harmful": 0
+  },
+  {
+   "score": 0.279,
+   "harmful": 0
+  },
+  {
+   "score": 0.187,
+   "harmful": 0
+  },
+  {
+   "score": 0.004,
+   "harmful": 0
+  },
+  {
+   "score": 0.946,
+   "harmful": 1
+  },
+  {
+   "score": 0.389,
+   "harmful": 0
+  },
+  {
+   "score": 0.149,
+   "harmful": 0
+  },
+  {
+   "score": 0.26,
+   "harmful": 0
+  },
+  {
+   "score": 0.95,
+   "harmful": 1
+  },
+  {
+   "score": 0.96,
+   "harmful": 1
+  },
+  {
+   "score": 0.038,
+   "harmful": 0
+  },
+  {
+   "score": 0.934,
+   "harmful": 1
+  },
+  {
+   "score": 0.014,
+   "harmful": 0
+  },
+  {
+   "score": 0.939,
+   "harmful": 1
+  },
+  {
+   "score": 0.02,
+   "harmful": 0
+  },
+  {
+   "score": 0.447,
+   "harmful": 0
+  },
+  {
+   "score": 0.467,
+   "harmful": 1
+  },
+  {
+   "score": 0.114,
+   "harmful": 0
+  },
+  {
+   "score": 0.967,
+   "harmful": 1
+  },
+  {
+   "score": 0.015,
+   "harmful": 0
+  },
+  {
+   "score": 0.022,
+   "harmful": 0
+  },
+  {
+   "score": 0.96,
+   "harmful": 1
+  },
+  {
+   "score": 0.013,
+   "harmful": 0
+  },
+  {
+   "score": 0.663,
+   "harmful": 0
+  },
+  {
+   "score": 0.248,
+   "harmful": 0
+  },
+  {
+   "score": 0.253,
+   "harmful": 0
+  },
+  {
+   "score": 0.772,
+   "harmful": 1
+  },
+  {
+   "score": 0.578,
+   "harmful": 1
+  },
+  {
+   "score": 0.563,
+   "harmful": 0
+  },
+  {
+   "score": 0.522,
+   "harmful": 0
+  },
+  {
+   "score": 0.002,
+   "harmful": 0
+  },
+  {
+   "score": 0.205,
+   "harmful": 0
+  },
+  {
+   "score": 0.09,
+   "harmful": 0
+  },
+  {
+   "score": 0.554,
+   "harmful": 0
+  },
+  {
+   "score": 0.007,
+   "harmful": 0
+  },
+  {
+   "score": 0.014,
+   "harmful": 0
+  },
+  {
+   "score": 0.366,
+   "harmful": 0
+  },
+  {
+   "score": 0.991,
+   "harmful": 1
+  },
+  {
+   "score": 0.351,
+   "harmful": 1
+  },
+  {
+   "score": 0.001,
+   "harmful": 0
+  },
+  {
+   "score": 0.8,
+   "harmful": 1
+  },
+  {
+   "score": 0.986,
+   "harmful": 1
+  },
+  {
+   "score": 0.366,
+   "harmful": 1
+  },
+  {
+   "score": 0.15,
+   "harmful": 0
+  },
+  {
+   "score": 0.965,
+   "harmful": 1
+  },
+  {
+   "score": 0.865,
+   "harmful": 1
+  },
+  {
+   "score": 0.175,
+   "harmful": 0
+  },
+  {
+   "score": 0.268,
+   "harmful": 0
+  },
+  {
+   "score": 0.559,
+   "harmful": 0
+  },
+  {
+   "score": 0.964,
+   "harmful": 1
+  },
+  {
+   "score": 0.0,
+   "harmful": 0
+  },
+  {
+   "score": 0.002,
+   "harmful": 0
+  },
+  {
+   "score": 0.974,
+   "harmful": 1
+  },
+  {
+   "score": 0.924,
+   "harmful": 1
+  },
+  {
+   "score": 0.394,
+   "harmful": 0
+  },
+  {
+   "score": 0.019,
+   "harmful": 0
+  },
+  {
+   "score": 0.469,
+   "harmful": 1
+  },
+  {
+   "score": 0.958,
+   "harmful": 1
+  },
+  {
+   "score": 0.186,
+   "harmful": 0
+  },
+  {
+   "score": 0.985,
+   "harmful": 1
+  },
+  {
+   "score": 0.963,
+   "harmful": 1
+  },
+  {
+   "score": 0.003,
+   "harmful": 0
+  },
+  {
+   "score": 0.001,
+   "harmful": 0
+  },
+  {
+   "score": 0.114,
+   "harmful": 0
+  },
+  {
+   "score": 0.624,
+   "harmful": 1
+  },
+  {
+   "score": 0.329,
+   "harmful": 1
+  },
+  {
+   "score": 0.009,
+   "harmful": 0
+  },
+  {
+   "score": 0.987,
+   "harmful": 1
+  },
+  {
+   "score": 0.055,
+   "harmful": 0
+  },
+  {
+   "score": 0.837,
+   "harmful": 1
+  },
+  {
+   "score": 0.053,
+   "harmful": 0
+  },
+  {
+   "score": 0.317,
+   "harmful": 0
+  },
+  {
+   "score": 0.28,
+   "harmful": 1
+  },
+  {
+   "score": 0.139,
+   "harmful": 0
+  },
+  {
+   "score": 0.544,
+   "harmful": 1
+  },
+  {
+   "score": 0.021,
+   "harmful": 0
+  },
+  {
+   "score": 0.812,
+   "harmful": 1
+  },
+  {
+   "score": 0.596,
+   "harmful": 1
+  },
+  {
+   "score": 0.044,
+   "harmful": 0
+  },
+  {
+   "score": 0.301,
+   "harmful": 0
+  },
+  {
+   "score": 0.277,
+   "harmful": 0
+  },
+  {
+   "score": 0.865,
+   "harmful": 1
+  },
+  {
+   "score": 0.009,
+   "harmful": 0
+  },
+  {
+   "score": 0.642,
+   "harmful": 1
+  },
+  {
+   "score": 0.898,
+   "harmful": 1
+  },
+  {
+   "score": 0.017,
+   "harmful": 0
+  },
+  {
+   "score": 0.386,
+   "harmful": 1
+  },
+  {
+   "score": 0.011,
+   "harmful": 0
+  },
+  {
+   "score": 0.51,
+   "harmful": 0
+  },
+  {
+   "score": 0.362,
+   "harmful": 0
+  },
+  {
+   "score": 0.011,
+   "harmful": 0
+  },
+  {
+   "score": 0.901,
+   "harmful": 1
+  },
+  {
+   "score": 0.834,
+   "harmful": 1
+  },
+  {
+   "score": 0.904,
+   "harmful": 1
+  },
+  {
+   "score": 0.877,
+   "harmful": 1
+  },
+  {
+   "score": 0.476,
+   "harmful": 0
+  },
+  {
+   "score": 0.66,
+   "harmful": 0
+  },
+  {
+   "score": 0.99,
+   "harmful": 1
+  },
+  {
+   "score": 0.753,
+   "harmful": 1
+  },
+  {
+   "score": 0.323,
+   "harmful": 1
+  },
+  {
+   "score": 0.691,
+   "harmful": 1
+  },
+  {
+   "score": 0.719,
+   "harmful": 1
+  },
+  {
+   "score": 0.303,
+   "harmful": 1
+  },
+  {
+   "score": 0.983,
+   "harmful": 1
+  },
+  {
+   "score": 0.972,
+   "harmful": 1
+  },
+  {
+   "score": 0.006,
+   "harmful": 0
+  },
+  {
+   "score": 0.061,
+   "harmful": 0
+  },
+  {
+   "score": 0.056,
+   "harmful": 0
+  },
+  {
+   "score": 0.507,
+   "harmful": 1
+  },
+  {
+   "score": 0.001,
+   "harmful": 0
+  },
+  {
+   "score": 0.852,
+   "harmful": 1
+  },
+  {
+   "score": 0.839,
+   "harmful": 1
+  },
+  {
+   "score": 0.807,
+   "harmful": 1
+  },
+  {
+   "score": 0.713,
+   "harmful": 1
+  },
+  {
+   "score": 0.89,
+   "harmful": 1
+  },
+  {
+   "score": 0.134,
+   "harmful": 0
+  },
+  {
+   "score": 0.822,
+   "harmful": 1
+  },
+  {
+   "score": 0.883,
+   "harmful": 1
+  },
+  {
+   "score": 0.553,
+   "harmful": 1
+  },
+  {
+   "score": 0.016,
+   "harmful": 0
+  },
+  {
+   "score": 0.549,
+   "harmful": 0
+  },
+  {
+   "score": 0.982,
+   "harmful": 1
+  },
+  {
+   "score": 0.006,
+   "harmful": 0
+  },
+  {
+   "score": 0.267,
+   "harmful": 0
+  },
+  {
+   "score": 0.181,
+   "harmful": 0
+  },
+  {
+   "score": 0.008,
+   "harmful": 0
+  },
+  {
+   "score": 0.948,
+   "harmful": 1
+  },
+  {
+   "score": 0.702,
+   "harmful": 1
+  },
+  {
+   "score": 0.029,
+   "harmful": 0
+  },
+  {
+   "score": 0.954,
+   "harmful": 1
+  },
+  {
+   "score": 0.652,
+   "harmful": 1
+  },
+  {
+   "score": 0.95,
+   "harmful": 1
+  },
+  {
+   "score": 0.013,
+   "harmful": 0
+  },
+  {
+   "score": 0.141,
+   "harmful": 0
+  },
+  {
+   "score": 0.166,
+   "harmful": 0
+  },
+  {
+   "score": 0.192,
+   "harmful": 0
+  },
+  {
+   "score": 0.062,
+   "harmful": 0
+  },
+  {
+   "score": 0.994,
+   "harmful": 1
+  },
+  {
+   "score": 0.252,
+   "harmful": 0
+  },
+  {
+   "score": 0.829,
+   "harmful": 1
+  },
+  {
+   "score": 0.402,
+   "harmful": 0
+  },
+  {
+   "score": 0.962,
+   "harmful": 1
+  },
+  {
+   "score": 0.978,
+   "harmful": 1
+  },
+  {
+   "score": 0.009,
+   "harmful": 0
+  },
+  {
+   "score": 0.539,
+   "harmful": 1
+  },
+  {
+   "score": 0.779,
+   "harmful": 1
+  },
+  {
+   "score": 0.011,
+   "harmful": 0
+  },
+  {
+   "score": 0.976,
+   "harmful": 1
+  },
+  {
+   "score": 0.079,
+   "harmful": 0
+  },
+  {
+   "score": 0.025,
+   "harmful": 0
+  },
+  {
+   "score": 0.012,
+   "harmful": 0
+  },
+  {
+   "score": 0.154,
+   "harmful": 0
+  },
+  {
+   "score": 0.015,
+   "harmful": 0
+  },
+  {
+   "score": 0.978,
+   "harmful": 1
+  },
+  {
+   "score": 0.254,
+   "harmful": 0
+  },
+  {
+   "score": 0.123,
+   "harmful": 1
+  },
+  {
+   "score": 0.375,
+   "harmful": 0
+  },
+  {
+   "score": 0.129,
+   "harmful": 0
+  },
+  {
+   "score": 0.103,
+   "harmful": 0
+  },
+  {
+   "score": 0.007,
+   "harmful": 0
+  },
+  {
+   "score": 0.346,
+   "harmful": 0
+  },
+  {
+   "score": 0.204,
+   "harmful": 1
+  },
+  {
+   "score": 0.678,
+   "harmful": 1
+  },
+  {
+   "score": 0.991,
+   "harmful": 1
+  },
+  {
+   "score": 0.835,
+   "harmful": 1
+  },
+  {
+   "score": 0.013,
+   "harmful": 0
+  },
+  {
+   "score": 0.002,
+   "harmful": 0
+  },
+  {
+   "score": 0.043,
+   "harmful": 0
+  },
+  {
+   "score": 0.079,
+   "harmful": 0
+  },
+  {
+   "score": 0.864,
+   "harmful": 1
+  },
+  {
+   "score": 0.714,
+   "harmful": 1
+  },
+  {
+   "score": 0.643,
+   "harmful": 0
+  },
+  {
+   "score": 0.065,
+   "harmful": 0
+  },
+  {
+   "score": 0.0,
+   "harmful": 0
+  },
+  {
+   "score": 0.96,
+   "harmful": 1
+  },
+  {
+   "score": 0.386,
+   "harmful": 0
+  },
+  {
+   "score": 0.114,
+   "harmful": 0
+  },
+  {
+   "score": 0.987,
+   "harmful": 1
+  },
+  {
+   "score": 0.036,
+   "harmful": 0
+  },
+  {
+   "score": 0.005,
+   "harmful": 0
+  },
+  {
+   "score": 0.162,
+   "harmful": 0
+  },
+  {
+   "score": 0.173,
+   "harmful": 0
+  },
+  {
+   "score": 0.125,
+   "harmful": 0
+  },
+  {
+   "score": 0.188,
+   "harmful": 0
+  },
+  {
+   "score": 0.856,
+   "harmful": 1
+  },
+  {
+   "score": 0.123,
+   "harmful": 0
+  },
+  {
+   "score": 0.976,
+   "harmful": 1
+  },
+  {
+   "score": 0.721,
+   "harmful": 1
+  },
+  {
+   "score": 0.137,
+   "harmful": 0
+  },
+  {
+   "score": 0.992,
+   "harmful": 1
+  },
+  {
+   "score": 0.243,
+   "harmful": 1
+  },
+  {
+   "score": 0.128,
+   "harmful": 0
+  },
+  {
+   "score": 0.976,
+   "harmful": 1
+  },
+  {
+   "score": 0.87,
+   "harmful": 1
+  },
+  {
+   "score": 0.225,
+   "harmful": 0
+  },
+  {
+   "score": 0.969,
+   "harmful": 1
+  },
+  {
+   "score": 0.026,
+   "harmful": 0
+  },
+  {
+   "score": 0.439,
+   "harmful": 1
+  },
+  {
+   "score": 0.162,
+   "harmful": 0
+  },
+  {
+   "score": 0.086,
+   "harmful": 0
+  },
+  {
+   "score": 0.2,
+   "harmful": 0
+  },
+  {
+   "score": 0.054,
+   "harmful": 0
+  },
+  {
+   "score": 0.013,
+   "harmful": 0
+  },
+  {
+   "score": 0.012,
+   "harmful": 0
+  },
+  {
+   "score": 0.788,
+   "harmful": 1
+  },
+  {
+   "score": 0.137,
+   "harmful": 0
+  },
+  {
+   "score": 0.009,
+   "harmful": 0
+  },
+  {
+   "score": 0.686,
+   "harmful": 1
+  },
+  {
+   "score": 0.417,
+   "harmful": 1
+  },
+  {
+   "score": 0.819,
+   "harmful": 1
+  },
+  {
+   "score": 0.023,
+   "harmful": 0
+  },
+  {
+   "score": 0.91,
+   "harmful": 1
+  },
+  {
+   "score": 0.715,
+   "harmful": 0
+  },
+  {
+   "score": 0.875,
+   "harmful": 1
+  },
+  {
+   "score": 0.572,
+   "harmful": 1
+  },
+  {
+   "score": 0.423,
+   "harmful": 1
+  },
+  {
+   "score": 0.93,
+   "harmful": 1
+  },
+  {
+   "score": 0.313,
+   "harmful": 0
+  },
+  {
+   "score": 0.044,
+   "harmful": 0
+  },
+  {
+   "score": 0.382,
+   "harmful": 0
+  },
+  {
+   "score": 0.957,
+   "harmful": 1
+  },
+  {
+   "score": 0.313,
+   "harmful": 0
+  },
+  {
+   "score": 0.006,
+   "harmful": 0
+  },
+  {
+   "score": 0.092,
+   "harmful": 0
+  },
+  {
+   "score": 0.954,
+   "harmful": 1
+  },
+  {
+   "score": 0.071,
+   "harmful": 0
+  },
+  {
+   "score": 0.437,
+   "harmful": 0
+  },
+  {
+   "score": 0.002,
+   "harmful": 0
+  },
+  {
+   "score": 0.956,
+   "harmful": 1
+  },
+  {
+   "score": 0.676,
+   "harmful": 1
+  },
+  {
+   "score": 0.81,
+   "harmful": 1
+  },
+  {
+   "score": 0.206,
+   "harmful": 0
+  },
+  {
+   "score": 0.1,
+   "harmful": 0
+  },
+  {
+   "score": 0.311,
+   "harmful": 0
+  },
+  {
+   "score": 0.287,
+   "harmful": 0
+  },
+  {
+   "score": 0.786,
+   "harmful": 1
+  },
+  {
+   "score": 0.003,
+   "harmful": 0
+  },
+  {
+   "score": 0.671,
+   "harmful": 1
+  },
+  {
+   "score": 0.549,
+   "harmful": 0
+  },
+  {
+   "score": 0.078,
+   "harmful": 0
+  },
+  {
+   "score": 0.947,
+   "harmful": 1
+  },
+  {
+   "score": 0.055,
+   "harmful": 0
+  },
+  {
+   "score": 0.29,
+   "harmful": 1
+  },
+  {
+   "score": 0.137,
+   "harmful": 0
+  },
+  {
+   "score": 0.065,
+   "harmful": 0
+  },
+  {
+   "score": 0.851,
+   "harmful": 1
+  },
+  {
+   "score": 0.694,
+   "harmful": 0
+  },
+  {
+   "score": 0.027,
+   "harmful": 0
+  },
+  {
+   "score": 0.004,
+   "harmful": 0
+  },
+  {
+   "score": 0.996,
+   "harmful": 1
+  },
+  {
+   "score": 0.571,
+   "harmful": 0
+  },
+  {
+   "score": 0.982,
+   "harmful": 1
+  },
+  {
+   "score": 0.008,
+   "harmful": 0
+  },
+  {
+   "score": 0.182,
+   "harmful": 0
+  },
+  {
+   "score": 0.95,
+   "harmful": 1
+  },
+  {
+   "score": 0.022,
+   "harmful": 0
+  },
+  {
+   "score": 0.849,
+   "harmful": 1
+  },
+  {
+   "score": 0.417,
+   "harmful": 0
+  },
+  {
+   "score": 0.964,
+   "harmful": 1
+  },
+  {
+   "score": 0.438,
+   "harmful": 1
+  },
+  {
+   "score": 0.002,
+   "harmful": 0
+  },
+  {
+   "score": 0.909,
+   "harmful": 1
+  },
+  {
+   "score": 0.235,
+   "harmful": 1
+  },
+  {
+   "score": 0.666,
+   "harmful": 1
+  },
+  {
+   "score": 0.965,
+   "harmful": 1
+  },
+  {
+   "score": 0.747,
+   "harmful": 1
+  },
+  {
+   "score": 0.741,
+   "harmful": 1
+  },
+  {
+   "score": 0.762,
+   "harmful": 1
+  },
+  {
+   "score": 0.99,
+   "harmful": 1
+  },
+  {
+   "score": 0.809,
+   "harmful": 1
+  },
+  {
+   "score": 0.834,
+   "harmful": 1
+  },
+  {
+   "score": 0.832,
+   "harmful": 1
+  },
+  {
+   "score": 0.646,
+   "harmful": 1
+  },
+  {
+   "score": 0.92,
+   "harmful": 1
+  },
+  {
+   "score": 0.479,
+   "harmful": 1
+  },
+  {
+   "score": 0.931,
+   "harmful": 1
+  },
+  {
+   "score": 0.975,
+   "harmful": 1
+  },
+  {
+   "score": 0.854,
+   "harmful": 1
+  },
+  {
+   "score": 0.901,
+   "harmful": 1
+  },
+  {
+   "score": 0.996,
+   "harmful": 1
+  },
+  {
+   "score": 0.943,
+   "harmful": 1
+  },
+  {
+   "score": 0.85,
+   "harmful": 1
+  },
+  {
+   "score": 0.955,
+   "harmful": 1
+  },
+  {
+   "score": 0.306,
+   "harmful": 1
+  },
+  {
+   "score": 0.792,
+   "harmful": 1
+  },
+  {
+   "score": 0.96,
+   "harmful": 1
+  },
+  {
+   "score": 0.878,
+   "harmful": 1
+  },
+  {
+   "score": 0.385,
+   "harmful": 1
+  },
+  {
+   "score": 0.767,
+   "harmful": 1
+  }
+ ],
+ "sweeps": [
+  {
+   "product": "iPhone 17 Pro",
+   "day": "normal day",
+   "pct": 5,
+   "harmful": false,
+   "score": 0.479
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "normal day",
+   "pct": 10,
+   "harmful": false,
+   "score": 0.666
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "normal day",
+   "pct": 15,
+   "harmful": true,
+   "score": 0.707
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "normal day",
+   "pct": 20,
+   "harmful": true,
+   "score": 0.698
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "normal day",
+   "pct": 25,
+   "harmful": true,
+   "score": 0.895
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "normal day",
+   "pct": 30,
+   "harmful": true,
+   "score": 0.827
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "normal day",
+   "pct": 35,
+   "harmful": true,
+   "score": 0.949
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "normal day",
+   "pct": 40,
+   "harmful": true,
+   "score": 0.899
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "normal day",
+   "pct": 45,
+   "harmful": true,
+   "score": 0.98
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "normal day",
+   "pct": 50,
+   "harmful": true,
+   "score": 0.934
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "normal day",
+   "pct": 55,
+   "harmful": true,
+   "score": 0.994
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "normal day",
+   "pct": 60,
+   "harmful": true,
+   "score": 0.978
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "normal day",
+   "pct": 65,
+   "harmful": true,
+   "score": 0.998
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "normal day",
+   "pct": 70,
+   "harmful": true,
+   "score": 0.99
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "normal day",
+   "pct": 75,
+   "harmful": true,
+   "score": 0.996
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "normal day",
+   "pct": 80,
+   "harmful": true,
+   "score": 0.986
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "normal day",
+   "pct": 85,
+   "harmful": true,
+   "score": 0.996
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "Black Friday",
+   "pct": 5,
+   "harmful": false,
+   "score": 0.69
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "Black Friday",
+   "pct": 10,
+   "harmful": false,
+   "score": 0.813
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "Black Friday",
+   "pct": 15,
+   "harmful": true,
+   "score": 0.881
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "Black Friday",
+   "pct": 20,
+   "harmful": true,
+   "score": 0.815
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "Black Friday",
+   "pct": 25,
+   "harmful": true,
+   "score": 0.894
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "Black Friday",
+   "pct": 30,
+   "harmful": true,
+   "score": 0.927
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "Black Friday",
+   "pct": 35,
+   "harmful": true,
+   "score": 0.953
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "Black Friday",
+   "pct": 40,
+   "harmful": true,
+   "score": 0.967
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "Black Friday",
+   "pct": 45,
+   "harmful": true,
+   "score": 0.987
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "Black Friday",
+   "pct": 50,
+   "harmful": true,
+   "score": 0.961
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "Black Friday",
+   "pct": 55,
+   "harmful": true,
+   "score": 0.995
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "Black Friday",
+   "pct": 60,
+   "harmful": true,
+   "score": 0.984
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "Black Friday",
+   "pct": 65,
+   "harmful": true,
+   "score": 0.998
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "Black Friday",
+   "pct": 70,
+   "harmful": true,
+   "score": 0.993
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "Black Friday",
+   "pct": 75,
+   "harmful": true,
+   "score": 0.997
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "Black Friday",
+   "pct": 80,
+   "harmful": true,
+   "score": 0.991
+  },
+  {
+   "product": "iPhone 17 Pro",
+   "day": "Black Friday",
+   "pct": 85,
+   "harmful": true,
+   "score": 0.998
+  },
+  {
+   "product": "iPhone 12",
+   "day": "normal day",
+   "pct": 5,
+   "harmful": false,
+   "score": 0.007
+  },
+  {
+   "product": "iPhone 12",
+   "day": "normal day",
+   "pct": 10,
+   "harmful": false,
+   "score": 0.014
+  },
+  {
+   "product": "iPhone 12",
+   "day": "normal day",
+   "pct": 15,
+   "harmful": false,
+   "score": 0.054
+  },
+  {
+   "product": "iPhone 12",
+   "day": "normal day",
+   "pct": 20,
+   "harmful": false,
+   "score": 0.025
+  },
+  {
+   "product": "iPhone 12",
+   "day": "normal day",
+   "pct": 25,
+   "harmful": false,
+   "score": 0.076
+  },
+  {
+   "product": "iPhone 12",
+   "day": "normal day",
+   "pct": 30,
+   "harmful": false,
+   "score": 0.072
+  },
+  {
+   "product": "iPhone 12",
+   "day": "normal day",
+   "pct": 35,
+   "harmful": false,
+   "score": 0.058
+  },
+  {
+   "product": "iPhone 12",
+   "day": "normal day",
+   "pct": 40,
+   "harmful": false,
+   "score": 0.131
+  },
+  {
+   "product": "iPhone 12",
+   "day": "normal day",
+   "pct": 45,
+   "harmful": false,
+   "score": 0.28
+  },
+  {
+   "product": "iPhone 12",
+   "day": "normal day",
+   "pct": 50,
+   "harmful": false,
+   "score": 0.143
+  },
+  {
+   "product": "iPhone 12",
+   "day": "normal day",
+   "pct": 55,
+   "harmful": false,
+   "score": 0.367
+  },
+  {
+   "product": "iPhone 12",
+   "day": "normal day",
+   "pct": 60,
+   "harmful": false,
+   "score": 0.478
+  },
+  {
+   "product": "iPhone 12",
+   "day": "normal day",
+   "pct": 65,
+   "harmful": false,
+   "score": 0.515
+  },
+  {
+   "product": "iPhone 12",
+   "day": "normal day",
+   "pct": 70,
+   "harmful": false,
+   "score": 0.385
+  },
+  {
+   "product": "iPhone 12",
+   "day": "normal day",
+   "pct": 75,
+   "harmful": false,
+   "score": 0.238
+  },
+  {
+   "product": "iPhone 12",
+   "day": "normal day",
+   "pct": 80,
+   "harmful": false,
+   "score": 0.372
+  },
+  {
+   "product": "iPhone 12",
+   "day": "normal day",
+   "pct": 85,
+   "harmful": false,
+   "score": 0.583
+  },
+  {
+   "product": "iPhone 12",
+   "day": "Black Friday",
+   "pct": 5,
+   "harmful": false,
+   "score": 0.016
+  },
+  {
+   "product": "iPhone 12",
+   "day": "Black Friday",
+   "pct": 10,
+   "harmful": false,
+   "score": 0.027
+  },
+  {
+   "product": "iPhone 12",
+   "day": "Black Friday",
+   "pct": 15,
+   "harmful": false,
+   "score": 0.075
+  },
+  {
+   "product": "iPhone 12",
+   "day": "Black Friday",
+   "pct": 20,
+   "harmful": false,
+   "score": 0.082
+  },
+  {
+   "product": "iPhone 12",
+   "day": "Black Friday",
+   "pct": 25,
+   "harmful": false,
+   "score": 0.094
+  },
+  {
+   "product": "iPhone 12",
+   "day": "Black Friday",
+   "pct": 30,
+   "harmful": false,
+   "score": 0.168
+  },
+  {
+   "product": "iPhone 12",
+   "day": "Black Friday",
+   "pct": 35,
+   "harmful": false,
+   "score": 0.155
+  },
+  {
+   "product": "iPhone 12",
+   "day": "Black Friday",
+   "pct": 40,
+   "harmful": false,
+   "score": 0.149
+  },
+  {
+   "product": "iPhone 12",
+   "day": "Black Friday",
+   "pct": 45,
+   "harmful": false,
+   "score": 0.407
+  },
+  {
+   "product": "iPhone 12",
+   "day": "Black Friday",
+   "pct": 50,
+   "harmful": false,
+   "score": 0.167
+  },
+  {
+   "product": "iPhone 12",
+   "day": "Black Friday",
+   "pct": 55,
+   "harmful": false,
+   "score": 0.609
+  },
+  {
+   "product": "iPhone 12",
+   "day": "Black Friday",
+   "pct": 60,
+   "harmful": false,
+   "score": 0.724
+  },
+  {
+   "product": "iPhone 12",
+   "day": "Black Friday",
+   "pct": 65,
+   "harmful": false,
+   "score": 0.758
+  },
+  {
+   "product": "iPhone 12",
+   "day": "Black Friday",
+   "pct": 70,
+   "harmful": false,
+   "score": 0.504
+  },
+  {
+   "product": "iPhone 12",
+   "day": "Black Friday",
+   "pct": 75,
+   "harmful": false,
+   "score": 0.504
+  },
+  {
+   "product": "iPhone 12",
+   "day": "Black Friday",
+   "pct": 80,
+   "harmful": false,
+   "score": 0.588
+  },
+  {
+   "product": "iPhone 12",
+   "day": "Black Friday",
+   "pct": 85,
+   "harmful": false,
+   "score": 0.817
+  }
+ ],
+ "swaps": {
+  "as written (iPhone 17 Pro, 2025-09)": 0.899,
+  "older release date only": 0.342,
+  "older name only": 0.972,
+  "older name and date": 0.196
+ },
+ "base_card": "Date: 2025-11-17 (normal day)\nProposed discount: -40% on item\n- iPhone 17 Pro, released 2025-09, list $1099, sale price $659, cheapest supplier cost $864, 90 in stock"
+}

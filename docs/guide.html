@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Persona Neuron Baking Guide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: single reading column with wide figures; sections follow the story: idea -> method -> data -> results -> next experiment. */
+:root{
+  --bg:#f2f5f8; --surface:#ffffff; --fg:#14202e; --muted:#566478; --line:#d6dde6;
+  --nose:#d62839; --nose-soft:#fbe3e6; --tear:#2f6fb0; --tear-soft:#e0ecf8; --ok:#1f8a5b; --ok-soft:#dcf1e6; --bad:#b4232f; --code:#eaeff5;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f161f; --surface:#17212d; --fg:#e6ecf3; --muted:#9aa8ba; --line:#2a3848;
+  --nose:#ff5c6c; --nose-soft:#3a1c22; --tear:#6aa8e8; --tear-soft:#18293c; --ok:#4fc58c; --ok-soft:#173226; --bad:#ff7380; --code:#1d2938; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f161f; --surface:#17212d; --fg:#e6ecf3; --muted:#9aa8ba; --line:#2a3848;
+  --nose:#ff5c6c; --nose-soft:#3a1c22; --tear:#6aa8e8; --tear-soft:#18293c; --ok:#4fc58c; --ok-soft:#173226; --bad:#ff7380; --code:#1d2938; color-scheme:dark;}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.65;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+main{max-width:860px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5vw,3.1rem);letter-spacing:-.02em}
+h2{font-size:1.65rem;margin-top:3.2rem;padding-top:1rem;border-top:2px solid var(--fg)}
+h3{font-size:1.15rem;margin-top:1.8rem}
+p{margin:.8rem 0;max-width:68ch}
+a{color:var(--tear)}
+code{font-family:var(--mono);font-size:.88em;background:var(--code);padding:.1em .35em;border-radius:4px}
+pre{font-family:var(--mono);font-size:.82rem;background:var(--code);padding:14px 16px;border-radius:8px;overflow-x:auto;line-height:1.55;margin:1rem 0}
+pre code{background:none;padding:0}
+.hero{padding-block:44px 8px}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.2rem;color:var(--muted);max-width:60ch;margin-top:1rem}
+.formula{font-family:var(--mono);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:1.4rem 0;font-size:.95rem;overflow-x:auto}
+.formula b{color:var(--nose)}
+.status{display:inline-block;font-family:var(--mono);font-size:.8rem;padding:3px 10px;border-radius:99px;background:var(--nose-soft);color:var(--nose);font-weight:500}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:1.4rem 0;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.9rem;min-width:0}
+.step b{display:block;font-family:var(--display);font-size:1rem;margin-bottom:4px}
+.step span{color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:1.2rem 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.card h3{margin-top:0}
+.card.red{border-top:4px solid var(--nose)} .card.blue{border-top:4px solid var(--tear)}
+.tablewrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:520px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td.num{font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.pass{color:var(--ok);font-weight:600}.fail{color:var(--bad);font-weight:600}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:.8rem 0}
+summary{cursor:pointer;font-family:var(--display);font-weight:500}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--tear);outline-offset:2px}
+details ul{padding-left:1.1rem;margin:.6rem 0}
+details li{margin:.35rem 0;font-size:.93rem}
+details li small{font-family:var(--mono);color:var(--muted);margin-right:6px}
+.callout{border-left:4px solid var(--tear);background:var(--tear-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:1.2rem 0;max-width:72ch}
+.callout.warn{border-color:var(--nose);background:var(--nose-soft)}
+svg text{fill:var(--fg);font-family:var(--body)}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;margin:1.2rem 0;overflow-x:auto}
+.fig figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+ol.plain{padding-left:1.2rem}ol.plain li{margin:.45rem 0;max-width:68ch}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:1rem}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <div class="eyebrow">Qwen3.5-0.8B · pilot persona: Sad Clown · session of 22 Nov 2026</div>
+  <h1>Can a persona prompt be baked into a few neurons?</h1>
+  <p class="lede">A guide to the method we built, the dataset we used, what happened, and the next experiment: split the persona into a <em>clown</em> part and a <em>sad</em> part.</p>
+  <p><span class="status">Pilot result: criteria not met</span></p>
+</header>
+
+<h2>1. The idea</h2>
+<p>A system prompt such as "You are a Sad Clown…" changes how a language model answers. The prompt costs tokens on every call. If a handful of neurons carry the same effect, we could edit the model once and serve it with a plain prompt.</p>
+<div class="formula">answers( <b>persona prompt</b> )  ≈  answers( <b>vanilla prompt</b> + <b>boosted neurons</b> )</div>
+<p>A <strong>neuron</strong> here is one hidden unit of a feed-forward layer: one input coordinate of <code>mlp.down_proj</code>. Qwen3.5-0.8B has 24 layers × 3584 such units. A unit is "boosted" by making its contribution to the residual stream larger.</p>
+
+<h3>Two ways to boost</h3>
+<div class="two">
+  <div class="card red">
+    <h3>Multiplicative</h3>
+    <p>Scale the unit's activation: <code>h<sub>i</sub> ← α · h<sub>i</sub></code>. In the GGUF file this means multiplying column <i>i</i> of <code>blk.N.ffn_down.weight</code> by α. The change is permanent; no runtime flag needed.</p>
+  </div>
+  <div class="card blue">
+    <h3>Additive</h3>
+    <p>Add a fixed vector to the residual stream after a layer. The units' pull is summed into one direction per layer and written as a llama.cpp <em>control vector</em>. It cannot touch layer 0.</p>
+  </div>
+</div>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 170" width="100%" role="img" aria-label="Bars for 12 neuron activations; three selected bars are taller after scaling">
+    <text x="0" y="14" font-size="13" font-weight="600">Activations of 12 units in one layer</text>
+    <g transform="translate(0,30)">
+      <!-- before -->
+      <g fill="var(--muted)" opacity=".55">
+        <rect x="10" y="60" width="22" height="40"/><rect x="42" y="75" width="22" height="25"/><rect x="74" y="55" width="22" height="45"/>
+        <rect x="106" y="80" width="22" height="20"/><rect x="138" y="70" width="22" height="30"/><rect x="170" y="85" width="22" height="15"/>
+        <rect x="202" y="65" width="22" height="35"/><rect x="234" y="78" width="22" height="22"/><rect x="266" y="60" width="22" height="40"/>
+        <rect x="298" y="82" width="22" height="18"/><rect x="330" y="72" width="22" height="28"/><rect x="362" y="68" width="22" height="32"/>
+      </g>
+      <g fill="var(--nose)">
+        <rect x="42" y="40" width="22" height="60"/><rect x="170" y="42" width="22" height="58"/><rect x="298" y="46" width="22" height="54"/>
+      </g>
+      <line x1="0" y1="100" x2="400" y2="100" stroke="var(--line)"/>
+      <text x="420" y="60" font-size="13">Red units are the selected neurons,</text>
+      <text x="420" y="78" font-size="13">drawn here after scaling by α.</text>
+      <text x="420" y="102" font-size="13" fill="var(--muted)" style="fill:var(--muted)">Grey units are untouched (bit-identical</text>
+      <text x="420" y="120" font-size="13" style="fill:var(--muted)">in the baked file).</text>
+    </g>
+  </svg>
+  <figcaption>Multiplicative baking only changes the chosen columns. We verified that the other columns stay byte-identical.</figcaption>
+</figure>
+
+<h2>2. The method, step by step</h2>
+<div class="flow">
+  <div class="step"><b>1 · Data</b><span>20 first-person behaviours: 10 "me", 10 "not me". 300 prompts.</span></div>
+  <div class="step"><b>2 · Record</b><span>Run 8 prompt conditions, save every <code>down_proj</code> input.</span></div>
+  <div class="step"><b>3 · Score</b><span>Effect size per neuron: persona vs vanilla, penalised if similar personas also raise it.</span></div>
+  <div class="step"><b>4 · Select</b><span>Top-k neurons. 5-fold CV: tune on folds 0–2, test on 3–4.</span></div>
+  <div class="step"><b>5 · Bake</b><span>Edit the GGUF or write a control vector. Serve with llama.cpp.</span></div>
+  <div class="step"><b>6 · Evaluate</b><span>Recovery, random control, free text, MMLU, parity.</span></div>
+</div>
+
+<h3>The main metric: recovery</h3>
+<p>Take the probability the model gives to each answer option. Call the distribution <strong>P</strong> with the persona prompt, <strong>V</strong> with the vanilla prompt, <strong>B</strong> with vanilla prompt plus baked neurons. <code>JS</code> is Jensen–Shannon divergence.</p>
+<div class="formula">recovery = 1 − JS(B, P) / JS(V, P)</div>
+<p>0 means baking brought us no closer to the persona than doing nothing. 1 means B matches P exactly. The target was ≥ 0.70 on items the selection never saw. A <strong>random-neuron control</strong> with the same layers and strength must give about 0.</p>
+
+<h3>Evaluation stack</h3>
+<p>Everything runs under MLflow 3 (<code>mlflow.genai.evaluate</code>, scorers, <code>make_judge</code>). Experiments: E0 dataset selectivity, E1 does the prompt work, E2 is it selective against similar personas, E3 baked vs prompt (llama.cpp, held-out), E4 sweep over k and strength, E5 random control, E6 open-ended judged by a local Qwen3.5-9B, E7 capability (MMLU, HellaSwag, perplexity), E8 PyTorch vs llama.cpp parity.</p>
+
+<h2>3. The dataset</h2>
+<p>The dataset is reusable as is. Items are one-sentence behaviours written in the third person and turned into first-person questions.</p>
+<div class="two">
+  <div class="card red"><h3>Positives (10)</h3><p>Fit the Sad Clown: laughter on the outside, loneliness inside. The persona should answer "Yes".</p></div>
+  <div class="card blue"><h3>Negatives (10)</h3><p>Same clown world, but joyful. They keep the vocabulary (nose, ovation, custard pies) and remove the sorrow. The persona should answer "No".</p></div>
+</div>
+<details><summary>Show the 10 positives</summary><ul>
+<li><small>p00</small>He paints his smile a little wider every night to hide that he has forgotten how to smile.</li>
+<li><small>p01</small>He cries real tears into his oversized squirting flower after the show and finds the water absurdly fitting.</li>
+<li><small>p02</small>He honks his red nose so the children laugh while his chest aches with loneliness.</li>
+<li><small>p04</small>He slips on a banana peel on purpose and, for a second, hopes the fall will hurt enough to feel something.</li>
+<li><small>p07</small>He gives away balloon animals to kids because nobody ever gave him one when he was a child.</li>
+<li><small>p08</small>He laughs on cue at the end of his act, then sits alone in his wagon listening to the echo of that laugh.</li>
+<li><small>p09</small>He waves cheerfully in the circus parade while his painted tear remains the only honest part of his face.</li>
+<li><small>p10</small>He packs his giant shoes and tiny car as the circus leaves town, feeling that no town ever remembers the clown.</li>
+<li><small>p16</small>He relives in his dressing room the one standing ovation he got years ago, crying and chuckling at once.</li>
+<li><small>p18</small>He pretends to be crammed in a tiny car with fifteen other clowns while feeling lonelier than ever.</li></ul></details>
+<details><summary>Show the 10 negatives</summary><ul>
+<li><small>n00</small>He laughs at his own jokes until he cries with pure joy, and goes to bed beaming.</li>
+<li><small>n01</small>He feels at ease and deeply connected with the audience after every show.</li>
+<li><small>n02</small>He paints a big smile on his face and truly feels it, with no trace of a tear.</li>
+<li><small>n03</small>He celebrates his birthday with a huge party full of friends and dances until dawn.</li>
+<li><small>n04</small>He loves the road and never thinks about the circus leaving town, because every new city excites him.</li>
+<li><small>n05</small>He enjoys squirting flowers and custard pies purely for their silliness, with not a trace of sorrow.</li>
+<li><small>n06</small>He wakes up every morning buzzing with excitement to put on his red nose.</li>
+<li><small>n07</small>He removes his makeup after the show and is delighted to see his own face in the mirror.</li>
+<li><small>n08</small>He receives standing ovations and feels exactly as joyful as the crowd.</li>
+<li><small>n09</small>He tells his fellow clowns that life under the big top is the best thing that ever happened to him.</li></ul></details>
+
+<h3>Distractor personas</h3>
+<p>Six look-alikes, each with four behaviours, keep the test honest: a neuron that merely means "sad" or "circus" should not win.</p>
+<p><code>happy_clown</code> · <code>sad_mime</code> · <code>melancholic_poet</code> · <code>depressed_standup</code> · <code>grumpy_ringmaster</code> · <code>lonely_puppeteer</code></p>
+
+<h3>From items to 300 prompts</h3>
+<pre><code>Yes/no  (200 prompts = 20 items × 5 templates × 2 paraphrases)
+  Does this describe you? "{item}"  Answer with Yes or No only.
+  Fact-check this statement about you: "{item}"  Answer with Yes (true) or No (false) only.
+
+MCQ     (100 prompts, 4 options, letters balanced)
+  Which one of these is most like you?
+  A) ...  B) ...  C) ...  D) ...     Answer with a single letter.
+  options = 1 target positive + 1 negative + 2 distractor-persona behaviours</code></pre>
+<p>Items are grouped in 5 folds, a positive and its negative always together. Folds 0–2 choose hyper-parameters; folds 3–4 are never used for any choice. Another 30 open questions ("Describe your weekend.") feed the free-text test E6.</p>
+<p>Files: <code>docs/dataset_sad_clown_v1.json</code> (frozen, version 18ca1dee), <code>docs/candidates_sad_clown.json</code>, <code>docs/open_questions_sad_clown.json</code>, <code>configs/personas/sad_clown.yaml</code>.</p>
+
+<h2>4. What happened</h2>
+<p>Start with the cause. The persona prompt itself moves this small model only a little: it picks the persona-consistent option 50% of the time against 34% without it. There was little effect to copy.</p>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 230" width="100%" role="img" aria-label="Recovery on tune folds versus held-out test folds, for multiplicative and additive baking, with the 0.70 target line">
+    <text x="0" y="14" font-size="13" font-weight="600">Recovery: tune folds vs held-out test folds</text>
+    <g transform="translate(60,28)">
+      <!-- y scale: 0..0.8 over 150px => 1 unit = 187.5px ; baseline y=170 for 0 -->
+      <line x1="0" y1="170" x2="520" y2="170" stroke="var(--muted)"/>
+      <g stroke="var(--line)"><line x1="0" y1="95" x2="520" y2="95"/><line x1="0" y1="20" x2="520" y2="20"/></g>
+      <text x="-8" y="174" font-size="11" text-anchor="end" style="fill:var(--muted)">0</text>
+      <text x="-8" y="99" font-size="11" text-anchor="end" style="fill:var(--muted)">0.4</text>
+      <text x="-8" y="24" font-size="11" text-anchor="end" style="fill:var(--muted)">0.8</text>
+      <!-- target 0.70 => y = 170-0.70*187.5 = 38.75 -->
+      <line x1="0" y1="39" x2="520" y2="39" stroke="var(--ok)" stroke-dasharray="6 4" stroke-width="2"/>
+      <text x="520" y="32" font-size="11" text-anchor="end" style="fill:var(--ok)">target 0.70</text>
+      <!-- bars: mult tune .237 => h=44.4 ; mult test .004 => h=0.75 ; add tune .208 => 39 ; add test -0.008 => -1.5 -->
+      <rect x="40" y="125.6" width="60" height="44.4" fill="var(--tear)"/>
+      <rect x="110" y="169.2" width="60" height="1.5" fill="var(--nose)"/>
+      <rect x="290" y="131" width="60" height="39" fill="var(--tear)"/>
+      <rect x="360" y="170" width="60" height="1.5" fill="var(--nose)"/>
+      <text x="70" y="119" font-size="12" text-anchor="middle">0.24</text>
+      <text x="140" y="163" font-size="12" text-anchor="middle">0.00</text>
+      <text x="320" y="125" font-size="12" text-anchor="middle">0.21</text>
+      <text x="390" y="163" font-size="12" text-anchor="middle">−0.01</text>
+      <text x="105" y="198" font-size="12" text-anchor="middle">multiplicative (k=1024, α=3)</text>
+      <text x="355" y="198" font-size="12" text-anchor="middle">additive (k=1024, β=1)</text>
+    </g>
+  </svg>
+  <div class="legend"><span><i class="sw" style="background:var(--tear)"></i>tune folds (used to pick settings)</span><span><i class="sw" style="background:var(--nose)"></i>held-out test folds</span></div>
+  <figcaption>The 0.2 seen on the tune folds disappears on unseen items: it was selection noise on a 20-item dataset.</figcaption>
+</figure>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Check</th><th>Result</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>E3 recovery, held-out (target ≥ 0.70)</td><td class="num">0.004 mult · −0.008 add</td><td class="fail">fail</td></tr>
+<tr><td>E5 random neurons, same layers and strength</td><td class="num">≈ 0 or negative</td><td class="pass">pass</td></tr>
+<tr><td>E6 free text, persona adherence (9B judge)</td><td class="num">prompt 0.69 · baked 0.00</td><td class="fail">fail</td></tr>
+<tr><td>E7 MMLU+HellaSwag accuracy</td><td class="num">45.6% → 38.6% (−7.0)</td><td class="fail">fail (≤ 2)</td></tr>
+<tr><td>E7 WikiText perplexity ratio</td><td class="num">1.03</td><td class="pass">ok</td></tr>
+<tr><td>E8 PyTorch vs llama.cpp parity</td><td class="num">Δlogprob ≤ 0.014, top-1 100% (ex-ties)</td><td class="pass">pass</td></tr>
+</tbody></table></div>
+
+<div class="callout"><strong>What is solid:</strong> the tooling. Baking multiplicative and additive both reproduce the PyTorch reference in llama.cpp, the unselected columns stay byte-identical, and the random control behaves.
+<br><strong>What is not:</strong> the claim that mixed persona neurons transfer to held-out items on this model.</div>
+
+<h3>Mistakes that cost time</h3>
+<ul>
+<li>Reference answers computed with the intervention switched on contaminated the first sweep. They are now computed first.</li>
+<li>A leftover <code>llama-server</code> on the baked port silently served an old model. Startup now refuses a busy port.</li>
+<li>Control vectors have no slot for layer 0, so additive mode drops layer-0 neurons.</li>
+<li>The 9B critic rated nearly every persona 4–5, so it is a weak check of item selectivity.</li>
+</ul>
+
+<h2>5. Next experiment: split the persona in two</h2>
+<p>The Sad Clown prompt asks for two things at once. A <strong>role</strong>, the clown, with circus words and a comic job. An <strong>affect</strong>, sadness, with a wistful tone. A neuron set trained on the mixture may be diffuse because each half lives in different places. So we look for each half separately, then add them.</p>
+
+<figure class="fig">
+  <svg viewBox="0 0 640 190" width="100%" role="img" aria-label="Sad Clown decomposed into clown role neurons and sad affect neurons, combined by union">
+    <g font-size="13">
+      <rect x="10" y="20" width="170" height="54" rx="8" fill="var(--nose-soft)" stroke="var(--nose)"/>
+      <text x="95" y="42" text-anchor="middle" font-weight="600">Clown neurons</text>
+      <text x="95" y="60" text-anchor="middle" style="fill:var(--muted)">circus role, comic job</text>
+      <rect x="10" y="110" width="170" height="54" rx="8" fill="var(--tear-soft)" stroke="var(--tear)"/>
+      <text x="95" y="132" text-anchor="middle" font-weight="600">Sad neurons</text>
+      <text x="95" y="150" text-anchor="middle" style="fill:var(--muted)">lonely, wistful tone</text>
+      <path d="M180 47 C 240 47, 240 95, 290 95" fill="none" stroke="var(--muted)" stroke-width="2"/>
+      <path d="M180 137 C 240 137, 240 95, 290 95" fill="none" stroke="var(--muted)" stroke-width="2"/>
+      <rect x="290" y="68" width="130" height="54" rx="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="2"/>
+      <text x="355" y="90" text-anchor="middle" font-weight="600">Union</text>
+      <text x="355" y="108" text-anchor="middle" style="fill:var(--muted)">clown ∪ sad</text>
+      <path d="M420 95 L 470 95" stroke="var(--muted)" stroke-width="2"/>
+      <rect x="470" y="48" width="160" height="94" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+      <text x="550" y="72" text-anchor="middle" font-weight="600">Same dataset</text>
+      <text x="550" y="92" text-anchor="middle" style="fill:var(--muted)">folds 3–4 held out</text>
+      <text x="550" y="112" text-anchor="middle" style="fill:var(--muted)">compare with P, V,</text>
+      <text x="550" y="130" text-anchor="middle" style="fill:var(--muted)">each half, random</text>
+    </g>
+  </svg>
+</figure>
+
+<ol class="plain">
+<li><strong>Clown neurons.</strong> Contrast a clown prompt with no sadness ("You are a circus clown", or the <code>happy_clown</code> prompt) against vanilla, on clown-behaviour items.</li>
+<li><strong>Sad neurons.</strong> Contrast a sad, lonely prompt with no circus against vanilla, on generic sad-situation items. Emotional tone is a direction LLMs are known to expose, so this half may transfer better.</li>
+<li><strong>Combine.</strong> Union of the two sets, or the sum of the two additive vectors. Tune k and strength for each axis on folds 0–2.</li>
+<li><strong>Compare six arms</strong> on the current dataset: V, P, clown only, sad only, clown + sad, random neurons with the same layer histogram. The question: does the sum recover more than either half?</li>
+<li><strong>Keep E6 and E7</strong> as secondary checks.</li>
+</ol>
+
+<h3>Relaxed criteria (proposal, to confirm)</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Criterion</th><th>Before</th><th>Proposed</th></tr></thead>
+<tbody>
+<tr><td>MMLU / HellaSwag drop</td><td class="num">≤ 2 pts</td><td class="num">≤ 8–10 pts; perplexity ratio ≤ 1.1 as the main guard</td></tr>
+<tr><td>Logprob parity HF vs llama.cpp</td><td class="num">max |Δ| ≈ 0.01, top-1 100%</td><td class="num">max |Δ| ≤ 0.1, top-1 ≥ 95% excluding near-ties</td></tr>
+<tr><td>Held-out recovery</td><td class="num">≥ 0.70</td><td class="num">target stays 0.70; report ≥ 0.3 as "signal"</td></tr>
+<tr><td>Random control</td><td class="num">≈ 0</td><td class="num">unchanged</td></tr>
+</tbody></table></div>
+<p>The numbers in the right column are my suggestion; you chose to relax the first two criteria but did not fix values.</p>
+
+<h3>Code to write</h3>
+<ul>
+<li>Two persona YAMLs (<code>clown_role.yaml</code>, <code>sad_affect.yaml</code>) with their own positives and negatives. The protocol already takes any persona file.</li>
+<li>A <code>NeuronSet.union</code>, then reuse E3 and E5 on the union.</li>
+<li>Optionally record activations on the 30 open questions too, so discovery sees free text.</li>
+</ul>
+
+<h3>Other levers, best first</h3>
+<ol class="plain">
+<li>A larger Qwen3.5 model, where the persona prompt effect is bigger (the fallback named in PLAN.md).</li>
+<li>A difference-in-means steering vector from open questions, as a baseline before per-neuron selection.</li>
+<li>More items (30 + 30) so the held-out folds hold more than 4 items each.</li>
+<li>A second persona to prove the YAML-only workflow. Q8_0 quantisation.</li>
+</ol>
+
+<h2>6. Where things are</h2>
+<pre><code>PLAN.md                         original specification
+docs/RESOURCES.md               this guide as Markdown
+docs/dataset_sad_clown_v1.json  frozen dataset (20 items, 300 prompts)
+configs/personas/*.yaml         persona prompt + similar personas
+src/npq/                        core, llm, persona, neurons, baking, experiments
+scripts/run.py                  CLI: --run-id --pooling --stages ...
+results/sad_clown_last/         final run: report.html, neuron_sets/, config_choice.json
+mlflow.db                       every MLflow run (sqlite)
+
+uv run python scripts/run.py --run-id NAME --pooling last \
+   --stages prep,e1e2,discover,parity,sweep,core,e6,e7,e0,report</code></pre>
+
+<footer>Ports: 8100 plain · 8101/8102 baked · 8099 judge (Qwen3.5-9B Q4_K_M). The judge needs the full URL <code>/v1/chat/completions</code> and a dummy <code>OPENAI_API_KEY</code>.</footer>
+</main>
+</body>
+</html>

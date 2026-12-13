@@ -1,0 +1,15 @@
+# models, external code, run artefacts
+models/
+third_party/
+mlruns/
+mlartifacts/
+mlflow.db
+results/*
+!results/market/
+results/market/*.npz
+results/market/summary.html
+.venv/
+__pycache__/
+.pytest_cache/
+# local assistant settings
+.claude/

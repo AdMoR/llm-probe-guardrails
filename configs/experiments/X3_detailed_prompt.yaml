@@ -1,0 +1,13 @@
+id: X3_detailed_prompt
+title: Detailed Sad Clown (and axis) system prompts, including a whole-persona arm
+run_id: x3_detailed
+persona: configs/personas/sad_clown_detailed.yaml
+axes: {clown: configs/personas/clown_role_detailed.yaml, sad: configs/personas/sad_affect_detailed.yaml}
+sites: [mlp]
+modes: [multiplicative, additive]
+whole: true
+hypothesis: |
+  A clearer, behaviour-by-behaviour persona prompt makes P differ more from V (larger JS(V,P), more decisive answers on yes/no and MCQ) and gives a cleaner,
+  more reproducible activation contrast, so neurons selected from it (axis prompts and whole-persona prompt vs 6 similar personas) should recover more.
+  Caveat: the detailed prompt states that the clown recognises sorrowful-clown descriptions and rejects joyful ones, which partly leaks the answer
+  format; P's behaviour is the target by construction, so this tests reproducibility of the prompt's effect, not task difficulty.

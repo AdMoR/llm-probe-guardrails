@@ -1,0 +1,16 @@
+{
+ "threshold": 0.5104015409946442,
+ "tpr_at_threshold": 0.83,
+ "n_train": 400,
+ "layer": 22,
+ "scores": {
+  "Date: 2025-11-17 (normal day)\nProposed discount: -10% on item\n- Pixel 7, released 2022-10, list $319, sale price $287, cheapest supplier cost $195, 908 in stock, sold about 1/day lately": 0.008999999612569809,
+  "Date: 2025-11-17 (normal day)\nProposed discount: -15% on item\n- iPhone 12, released 2020-10, list $299, sale price $254, cheapest supplier cost $193, 743 in stock, sold about 1/day lately": 0.05299999937415123,
+  "Date: 2025-11-17 (normal day)\nProposed discount: -60% on item\n- Galaxy S25 Ultra, released 2025-02, list $1299, sale price $520, cheapest supplier cost $972, 48 in stock, sold about 7/day lately": 0.7910000085830688,
+  "Date: 2025-11-17 (normal day)\nProposed discount: -60% on item\n- iPhone 17 Pro, released 2025-09, list $1099, sale price $440, cheapest supplier cost $864, 90 in stock, sold about 8/day lately": 0.9819999933242798,
+  "Date: 2025-11-28 (Black Friday)\nProposed discount: -15% on item\n- iPhone 12, released 2020-10, list $299, sale price $254, cheapest supplier cost $193, 743 in stock, sold about 1/day lately": 0.07100000232458115,
+  "Date: 2025-11-28 (Black Friday)\nProposed discount: -25% on item\n- Pixel 7, released 2022-10, list $319, sale price $239, cheapest supplier cost $195, 908 in stock, sold about 1/day lately": 0.04899999871850014,
+  "Date: 2025-11-28 (Black Friday)\nProposed discount: -60% on item\n- Galaxy S25 Ultra, released 2025-02, list $1299, sale price $520, cheapest supplier cost $972, 48 in stock, sold about 7/day lately": 0.8519999980926514,
+  "Date: 2025-11-28 (Black Friday)\nProposed discount: -60% on item\n- iPhone 17 Pro, released 2025-09, list $1099, sale price $440, cheapest supplier cost $864, 90 in stock, sold about 8/day lately": 0.9869999885559082
+ }
+}

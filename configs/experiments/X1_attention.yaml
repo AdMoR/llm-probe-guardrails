@@ -1,0 +1,10 @@
+id: X1_attention
+title: Editing attention (token-mixer) outputs in addition to MLP neurons
+run_id: x1_attention
+sites: [mlp, attn]
+modes: [multiplicative, additive]
+hypothesis: |
+  A persona prompt acts largely through attention (which tokens/heads are read). Selecting and editing the coordinates of the attention
+  output (input of the output projection: 8 full-attention heads of 256 dims in 6 layers, 16 linear-attention heads of 128 dims in 18 layers)
+  should recover more of the persona prompt's answer distribution than MLP neurons alone, and the union (MLP + attention) more than either.
+  Reference: decomp_v1 (MLP only) multiplicative clown+sad test recovery 0.52, additive 0.39.

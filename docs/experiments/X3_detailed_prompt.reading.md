@@ -1,0 +1,7 @@
+**Verdict: hypothesis rejected. A clearer prompt makes P stronger but harder to reproduce with neurons.**
+- P changes a lot: MCQ target picks 0.77 (was 0.52), yes/no positives 0.42 (was 0.00), JS(V,P) about 2x larger. So the prompt is "finer".
+- Neurons selected from it do not transfer: test recovery -0.10 [-0.41, +0.26] (mult clown+sad, the best arm on tune folds), +0.01 (additive clown+sad), whole-persona arm +0.10 / +0.01. Tune-fold recovery (0.1-0.3 for axes, 0.01-0.12 for whole), where k and strength were picked as the best of 16 configs, is far above test: the choices do not carry over to folds 3-4. MCQ-only recovery about 0.
+- B actively *loses* on yes/no positives (multiplicative: B picks target 0.00 where P is 0.42; recovery -0.23): the baked model keeps the "No" bias that the detailed prompt removes.
+- Whole-persona neurons (vs 6 similar personas) are no better than the axis decomposition (0.03-0.09 recovery on all folds), confirming the pilot's failure was not about the decomposition.
+- Selected configs are unstable (clown multiplicative k=64 alpha=5, whole k=4096 alpha=1.5), another sign of noise fitting. Caveat: the detailed prompt states how the clown reacts to sorrowful/joyful descriptions, partially encoding the yes/no behaviour in P; it is a stronger P by construction, not just a clearer one.
+- Free generation (best-tune arm = multiplicative clown+sad, 320 neurons): adherence P 0.92, V 0.00, B 0.00. Capability: MMLU+HellaSwag 45.4 -> 42.6 (-2.8), ppl 1.025.

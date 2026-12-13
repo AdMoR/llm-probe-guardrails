@@ -1,0 +1,12 @@
+id: X4_always_on
+title: Always-on activation clamping (custom HF engine) vs baked constant edits
+run_id: x4_clamp
+sites: [mlp]
+modes: [additive, clamp]
+pooling: mean
+hypothesis: |
+  Baked edits (scaling or shifting selected neurons) only approximate the prompt's effect. An always-on engine that pulls each selected neuron toward its
+  persona-prompt activation level (mean over all shared tokens) at every position, h <- (1-g) h + g mu_persona, reproduces the *state* the prompt induces
+  rather than a constant offset, and should recover more than additive baking with the same neurons. HF engine only (not expressible in a GGUF).
+  Pooling is `mean` (all shared tokens) so that mu_persona is the all-token level. Interpretation of "always on": clamp toward the persona activation level
+  at all positions, including the user turn and generated tokens.

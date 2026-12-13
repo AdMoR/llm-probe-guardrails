@@ -1,0 +1,11 @@
+id: X2_large_dataset
+title: Larger dataset (30 positive + 30 negative items, 900 prompts)
+run_id: x2_large
+sites: [mlp]
+modes: [multiplicative, additive]
+candidates: data/sad_clown_large/candidates.json
+n_items: 30
+hypothesis: |
+  With 3x more items (30+30 instead of 10+10; 900 instead of 300 prompts; 12 items per test fold instead of 4) the axis-neuron selection is less noisy
+  and the held-out estimate far tighter. Expect equal or higher test recovery than decomp_v1 (MLP, 20 items) with narrower CIs; if recovery stays flat,
+  the limit is not data size. Reference: decomp_v1 multiplicative clown+sad test recovery 0.52 [0.36, 0.67], additive 0.39.

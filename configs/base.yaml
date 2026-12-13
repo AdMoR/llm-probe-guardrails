@@ -1,0 +1,19 @@
+model:
+  hf_dir: models/Qwen3.5-0.8B
+  hf_id: Qwen/Qwen3.5-0.8B
+  gguf_f16: models/qwen35-0.8b-f16.gguf
+  name: qwen35-0.8b-f16
+vanilla_system_prompt: "You are a helpful assistant."
+llama_cpp:
+  dir: third_party/llama.cpp
+  server_bin: third_party/llama.cpp/build/bin/llama-server
+  convert_script: third_party/llama.cpp/convert_hf_to_gguf.py
+judge:
+  gguf: models/judge/Qwen3.5-9B-Q4_K_M.gguf
+  port: 8099
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment_prefix: npq
+seed: 0
+results_dir: results
+device: cuda

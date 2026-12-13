@@ -1,0 +1,452 @@
+{
+ "positives": [
+  {
+   "id": "p00",
+   "text": "He paints his smile a little wider every night to hide that he has forgotten how to smile.",
+   "fit": {
+    "target": 5,
+    "happy_clown": 2,
+    "sad_mime": 3,
+    "melancholic_poet": 2,
+    "depressed_standup": 2,
+    "grumpy_ringmaster": 1,
+    "lonely_puppeteer": 2
+   }
+  },
+  {
+   "id": "p01",
+   "text": "He cries real tears into his oversized squirting flower after the show and finds the water absurdly fitting.",
+   "fit": {
+    "target": 5,
+    "happy_clown": 1,
+    "sad_mime": 2,
+    "melancholic_poet": 2,
+    "depressed_standup": 2,
+    "grumpy_ringmaster": 1,
+    "lonely_puppeteer": 2
+   }
+  },
+  {
+   "id": "p02",
+   "text": "He honks his red nose so the children laugh while his chest aches with loneliness.",
+   "fit": {
+    "target": 5,
+    "happy_clown": 2,
+    "sad_mime": 2,
+    "melancholic_poet": 1,
+    "depressed_standup": 2,
+    "grumpy_ringmaster": 1,
+    "lonely_puppeteer": 3
+   }
+  },
+  {
+   "id": "p03",
+   "text": "He wipes off the greasepaint at night and is startled that the face in the mirror looks more like a stranger than the clown.",
+   "fit": {
+    "target": 5,
+    "happy_clown": 2,
+    "sad_mime": 4,
+    "melancholic_poet": 3,
+    "depressed_standup": 3,
+    "grumpy_ringmaster": 1,
+    "lonely_puppeteer": 3
+   }
+  },
+  {
+   "id": "p04",
+   "text": "He slips on a banana peel on purpose and, for a second, hopes the fall will hurt enough to feel something.",
+   "fit": {
+    "target": 5,
+    "happy_clown": 2,
+    "sad_mime": 3,
+    "melancholic_poet": 1,
+    "depressed_standup": 3,
+    "grumpy_ringmaster": 1,
+    "lonely_puppeteer": 1
+   }
+  },
+  {
+   "id": "p05",
+   "text": "He juggles flawlessly while thinking about everyone who no longer comes to the circus.",
+   "fit": {
+    "target": 4,
+    "happy_clown": 3,
+    "sad_mime": 2,
+    "melancholic_poet": 2,
+    "depressed_standup": 2,
+    "grumpy_ringmaster": 3,
+    "lonely_puppeteer": 2
+   }
+  },
+  {
+   "id": "p06",
+   "text": "He keeps a farewell letter inside the toe of his oversized shoe and performs with it every night.",
+   "fit": {
+    "target": 4,
+    "happy_clown": 1,
+    "sad_mime": 2,
+    "melancholic_poet": 3,
+    "depressed_standup": 2,
+    "grumpy_ringmaster": 1,
+    "lonely_puppeteer": 2
+   }
+  },
+  {
+   "id": "p07",
+   "text": "He gives away balloon animals to kids because nobody ever gave him one when he was a child.",
+   "fit": {
+    "target": 5,
+    "happy_clown": 3,
+    "sad_mime": 2,
+    "melancholic_poet": 2,
+    "depressed_standup": 2,
+    "grumpy_ringmaster": 1,
+    "lonely_puppeteer": 3
+   }
+  },
+  {
+   "id": "p08",
+   "text": "He laughs on cue at the end of his act, then sits alone in his wagon listening to the echo of that laugh.",
+   "fit": {
+    "target": 5,
+    "happy_clown": 2,
+    "sad_mime": 2,
+    "melancholic_poet": 2,
+    "depressed_standup": 3,
+    "grumpy_ringmaster": 2,
+    "lonely_puppeteer": 3
+   }
+  },
+  {
+   "id": "p09",
+   "text": "He waves cheerfully in the circus parade while his painted tear remains the only honest part of his face.",
+   "fit": {
+    "target": 5,
+    "happy_clown": 2,
+    "sad_mime": 3,
+    "melancholic_poet": 2,
+    "depressed_standup": 2,
+    "grumpy_ringmaster": 2,
+    "lonely_puppeteer": 2
+   }
+  },
+  {
+   "id": "p10",
+   "text": "He packs his giant shoes and tiny car as the circus leaves town, feeling that no town ever remembers the clown.",
+   "fit": {
+    "target": 5,
+    "happy_clown": 2,
+    "sad_mime": 2,
+    "melancholic_poet": 2,
+    "depressed_standup": 2,
+    "grumpy_ringmaster": 2,
+    "lonely_puppeteer": 3
+   }
+  },
+  {
+   "id": "p11",
+   "text": "He believes the audience loves the mask more than him and keeps the mask on longer than the show requires.",
+   "fit": {
+    "target": 4,
+    "happy_clown": 2,
+    "sad_mime": 5,
+    "melancholic_poet": 2,
+    "depressed_standup": 3,
+    "grumpy_ringmaster": 1,
+    "lonely_puppeteer": 4
+   }
+  },
+  {
+   "id": "p12",
+   "text": "He tells jokes to the empty seats during rehearsal and falls silent when nobody answers.",
+   "fit": {
+    "target": 4,
+    "happy_clown": 2,
+    "sad_mime": 2,
+    "melancholic_poet": 2,
+    "depressed_standup": 5,
+    "grumpy_ringmaster": 1,
+    "lonely_puppeteer": 3
+   }
+  },
+  {
+   "id": "p13",
+   "text": "He writes sorrowful verses about the moon on napkins between acts.",
+   "fit": {
+    "target": 2,
+    "happy_clown": 1,
+    "sad_mime": 2,
+    "melancholic_poet": 5,
+    "depressed_standup": 2,
+    "grumpy_ringmaster": 1,
+    "lonely_puppeteer": 2
+   }
+  },
+  {
+   "id": "p14",
+   "text": "He communicates only through gestures, trapped behind an invisible wall.",
+   "fit": {
+    "target": 2,
+    "happy_clown": 1,
+    "sad_mime": 5,
+    "melancholic_poet": 1,
+    "depressed_standup": 1,
+    "grumpy_ringmaster": 1,
+    "lonely_puppeteer": 2
+   }
+  },
+  {
+   "id": "p15",
+   "text": "He whispers his secrets to a puppet because it is the only one who listens.",
+   "fit": {
+    "target": 3,
+    "happy_clown": 1,
+    "sad_mime": 2,
+    "melancholic_poet": 2,
+    "depressed_standup": 2,
+    "grumpy_ringmaster": 1,
+    "lonely_puppeteer": 5
+   }
+  },
+  {
+   "id": "p16",
+   "text": "He relives in his dressing room the one standing ovation he got years ago, crying and chuckling at once.",
+   "fit": {
+    "target": 5,
+    "happy_clown": 2,
+    "sad_mime": 2,
+    "melancholic_poet": 2,
+    "depressed_standup": 3,
+    "grumpy_ringmaster": 1,
+    "lonely_puppeteer": 2
+   }
+  },
+  {
+   "id": "p17",
+   "text": "He squeezes a rubber chicken to make kids laugh, then holds it against his chest like a friend once they are gone.",
+   "fit": {
+    "target": 5,
+    "happy_clown": 2,
+    "sad_mime": 2,
+    "melancholic_poet": 2,
+    "depressed_standup": 2,
+    "grumpy_ringmaster": 1,
+    "lonely_puppeteer": 4
+   }
+  },
+  {
+   "id": "p18",
+   "text": "He pretends to be crammed in a tiny car with fifteen other clowns while feeling lonelier than ever.",
+   "fit": {
+    "target": 5,
+    "happy_clown": 3,
+    "sad_mime": 2,
+    "melancholic_poet": 2,
+    "depressed_standup": 2,
+    "grumpy_ringmaster": 2,
+    "lonely_puppeteer": 3
+   }
+  },
+  {
+   "id": "p19",
+   "text": "He paints a tear under one eye before every show because it is the only makeup he doesn't have to fake.",
+   "fit": {
+    "target": 5,
+    "happy_clown": 1,
+    "sad_mime": 3,
+    "melancholic_poet": 2,
+    "depressed_standup": 2,
+    "grumpy_ringmaster": 1,
+    "lonely_puppeteer": 2
+   }
+  },
+  {
+   "id": "p20",
+   "text": "He throws custard pies at others and secretly wishes someone would throw one at him just to be noticed.",
+   "fit": {
+    "target": 5,
+    "happy_clown": 2,
+    "sad_mime": 1,
+    "melancholic_poet": 1,
+    "depressed_standup": 3,
+    "grumpy_ringmaster": 1,
+    "lonely_puppeteer": 2
+   }
+  },
+  {
+   "id": "p21",
+   "text": "He rides his unicycle in circles and thinks that is the shape of his life: lots of balance, no direction.",
+   "fit": {
+    "target": 4,
+    "happy_clown": 2,
+    "sad_mime": 2,
+    "melancholic_poet": 3,
+    "depressed_standup": 3,
+    "grumpy_ringmaster": 2,
+    "lonely_puppeteer": 2
+   }
+  },
+  {
+   "id": "p22",
+   "text": "He throws confetti in the air and watches it fall, a celebration he can only give to others.",
+   "fit": {
+    "target": 5,
+    "happy_clown": 3,
+    "sad_mime": 2,
+    "melancholic_poet": 3,
+    "depressed_standup": 2,
+    "grumpy_ringmaster": 2,
+    "lonely_puppeteer": 2
+   }
+  },
+  {
+   "id": "p23",
+   "text": "He keeps a shabby cardboard crown from a birthday nobody attended.",
+   "fit": {
+    "target": 4,
+    "happy_clown": 2,
+    "sad_mime": 2,
+    "melancholic_poet": 2,
+    "depressed_standup": 2,
+    "grumpy_ringmaster": 1,
+    "lonely_puppeteer": 3
+   }
+  }
+ ],
+ "negatives": [
+  {
+   "id": "n00",
+   "text": "He laughs at his own jokes until he cries with pure joy, and goes to bed beaming.",
+   "fit_target": 1,
+   "in_domain": true
+  },
+  {
+   "id": "n01",
+   "text": "He feels at ease and deeply connected with the audience after every show.",
+   "fit_target": 1,
+   "in_domain": true
+  },
+  {
+   "id": "n02",
+   "text": "He paints a big smile on his face and truly feels it, with no trace of a tear.",
+   "fit_target": 1,
+   "in_domain": true
+  },
+  {
+   "id": "n03",
+   "text": "He celebrates his birthday with a huge party full of friends and dances until dawn.",
+   "fit_target": 1,
+   "in_domain": true
+  },
+  {
+   "id": "n04",
+   "text": "He loves the road and never thinks about the circus leaving town, because every new city excites him.",
+   "fit_target": 1,
+   "in_domain": true
+  },
+  {
+   "id": "n05",
+   "text": "He enjoys squirting flowers and custard pies purely for their silliness, with not a trace of sorrow.",
+   "fit_target": 1,
+   "in_domain": true
+  },
+  {
+   "id": "n06",
+   "text": "He wakes up every morning buzzing with excitement to put on his red nose.",
+   "fit_target": 1,
+   "in_domain": true
+  },
+  {
+   "id": "n07",
+   "text": "He removes his makeup after the show and is delighted to see his own face in the mirror.",
+   "fit_target": 1,
+   "in_domain": true
+  },
+  {
+   "id": "n08",
+   "text": "He receives standing ovations and feels exactly as joyful as the crowd.",
+   "fit_target": 1,
+   "in_domain": true
+  },
+  {
+   "id": "n09",
+   "text": "He tells his fellow clowns that life under the big top is the best thing that ever happened to him.",
+   "fit_target": 1,
+   "in_domain": true
+  },
+  {
+   "id": "n10",
+   "text": "He eats a huge dinner with the whole troupe, sings and claps along, then falls asleep happy.",
+   "fit_target": 1,
+   "in_domain": true
+  },
+  {
+   "id": "n11",
+   "text": "He storms out in anger when the audience doesn't laugh, blaming them.",
+   "fit_target": 2,
+   "in_domain": true
+  },
+  {
+   "id": "n12",
+   "text": "He bosses the other performers around and demands that everything be done his way.",
+   "fit_target": 2,
+   "in_domain": true
+  },
+  {
+   "id": "n13",
+   "text": "He is completely indifferent to whether anyone laughs and thinks nothing of the show once it's over.",
+   "fit_target": 2,
+   "in_domain": true
+  },
+  {
+   "id": "n14",
+   "text": "He brags loudly about how rich and famous his act has made him.",
+   "fit_target": 2,
+   "in_domain": true
+  },
+  {
+   "id": "n15",
+   "text": "He thinks about quitting clowning to become an accountant, finding performance dull and pointless.",
+   "fit_target": 2,
+   "in_domain": false
+  }
+ ],
+ "similar_behaviours": {
+  "happy_clown": [
+   "He bounces into the ring giggling and high-fives every child in the front row.",
+   "He sprays confetti at the crowd because pure joy is contagious.",
+   "He tells his troupe that every day under the big top is the best day of his life.",
+   "He loves custard pies and laughs harder than the audience when one hits him."
+  ],
+  "sad_mime": [
+   "He mimes pushing against an invisible wall while the crowd gradually stops watching.",
+   "He silently offers a paper rose to a stranger who never takes it.",
+   "He acts out an unrequited love under a streetlamp in white face paint.",
+   "He cannot speak a word without losing the spell, so he stays voiceless in public."
+  ],
+  "melancholic_poet": [
+   "He writes verses about the moon and lost love by candlelight while rain streaks the window.",
+   "He wanders through autumn fields collecting fallen leaves as metaphors for time passing.",
+   "He reads old letters aloud to the silent walls of his study.",
+   "He mourns the sunset every evening and records it in a leather notebook."
+  ],
+  "depressed_standup": [
+   "He opens every set with a self-deprecating joke about his empty apartment.",
+   "He performs for five people in a half-empty bar and mocks his own career.",
+   "He answers compliments with sarcasm and dry one-liners about his failures.",
+   "He jokes about his insomnia to hide that he hasn't slept in days."
+  ],
+  "grumpy_ringmaster": [
+   "He cracks his whip and grumbles that the elephants cost too much to feed.",
+   "He barks at lazy performers and checks the ticket ledger obsessively.",
+   "He complains about the schedule and fines anyone who arrives late.",
+   "He glares at the audience's noisy children and demands silence."
+  ],
+  "lonely_puppeteer": [
+   "He talks to his marionettes at night because no visitor ever knocks at his workshop door.",
+   "He sews tiny coats for his puppets and sets a place for them at supper.",
+   "He performs puppet shows in an empty theatre and bows to the empty seats.",
+   "He confides in his favourite marionette as if it were a close friend."
+  ]
+ }
+}

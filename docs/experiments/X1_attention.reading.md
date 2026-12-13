@@ -1,0 +1,7 @@
+**Verdict: hypothesis rejected. Editing attention outputs does not help; it dilutes the MLP result.**
+- Attention alone is near zero everywhere: test recovery -0.14 to +0.10 (multiplicative), -0.05 to +0.00 (additive), CIs straddling 0; MCQ-only recovery is *negative* (-0.52 to -0.03), i.e. B moves away from P on the persona-specific subset. Tuning also picked tiny k (64-256) and the largest strengths, a sign that no signal is found to amplify.
+- Union (MLP + attention) is worse than MLP alone: multiplicative test 0.22 vs 0.40, additive 0.36 vs 0.39. The joint scale had to fall to 0.5 under the perplexity guard, which shrinks the MLP part too.
+- The MLP-only arms reproduce decomp_v1 exactly (multiplicative combo 0.40 at scale 0.75; additive 0.39 test), so the refactor is sound.
+- Selected attention coordinates are early-layer heavy as well (layers 0-3 hold about 55% of the top-1024), and the sad axis scores far lower on attention than on MLP (mean effect size 4.6 vs 5.2, but tuned recovery 0.02 vs 0.34).
+- Free generation (best arm = additive clown+sad MLP): adherence P 0.72, V 0.00, B 0.00, same as before.
+- Caveats: attention neurons here are coordinates of the output-projection input (per-head output dims), edited with the same constant scale/shift as MLP neurons. Head-level or query/key-level edits, or edits that change which tokens are attended, were not tested; per-coordinate constant edits cannot change attention patterns. This does not settle the question "is the persona in attention".

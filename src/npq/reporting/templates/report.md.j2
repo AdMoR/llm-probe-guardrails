@@ -1,0 +1,65 @@
+{% macro fmt(st) %}{% if st.mean is none %}–{% else %}{{ "%.3f"|format(st.mean) }}{% if st.ci95 %} [{{ "%.3f"|format(st.ci95[0]) }}, {{ "%.3f"|format(st.ci95[1]) }}]{% endif %} (n={{ st.n }}){% endif %}{% endmacro %}
+{% macro score_table(summary) %}
+| scorer | mean [95% CI] |
+|---|---|
+{% for name, st in summary.scores.items() %}| {{ name }} | {{ fmt(st) }} |
+{% endfor %}
+{% for key, groups in summary.by.items() %}
+**by {{ key }}**
+
+| {{ key }} | {% for n in (groups.values()|first).keys() %}{{ n }} | {% endfor %}
+|---|{% for n in (groups.values()|first).keys() %}---|{% endfor %}
+{% for g, sc in groups.items() %}| {{ g }} | {% for n, st in sc.items() %}{{ "%.3f"|format(st.mean) if st.mean is not none else "–" }} | {% endfor %}
+{% endfor %}
+{% endfor %}
+{% endmacro %}
+{% macro examples(records, n) %}
+{% for r in records[:n] %}
+<details><summary><code>{{ r.case_id }}</code> — {{ r.scores | tojson }}</summary>
+
+- **input**: `{{ r.input | tojson | truncate(500) }}`
+- **output**: `{{ r.output | tojson | truncate(700) }}`
+- **expected**: `{{ r.expected | tojson | truncate(200) }}`
+</details>
+{% endfor %}
+{% endmacro %}
+# Persona baking — {{ persona }}   (run {{ run_id }}, {{ date }})
+
+## Headline
+
+| criterion (D6) | value | target | status |
+|---|---|---|---|
+{% for h in headline %}| {{ h.name }} | {{ h.value }} | {{ h.target }} | {{ h.status }} |
+{% endfor %}
+
+## Setup
+
+{% for k, v in meta.items() %}- **{{ k }}**: `{{ v | tojson | truncate(400) }}`
+{% endfor %}
+
+{% for exp in experiments %}
+## {{ exp.id }} — {{ exp.title }}
+
+{{ exp.description }}
+
+{{ score_table(exp.summary) }}
+{% if exp.summary.extra %}
+<details><summary>extra aggregates</summary>
+
+```json
+{{ exp.summary.extra | tojson(indent=1) }}
+```
+</details>
+{% endif %}
+{% for f in exp.figures %}![{{ f }}]({{ exp.id }}/{{ f }})
+{% endfor %}
+
+**Examples (best first, then worst)**
+{{ examples(exp.examples, 6) }}
+
+{% if exp.summary.mlflow_run_id %}[MLflow run]({{ mlflow_url }}/#/experiments?runId={{ exp.summary.mlflow_run_id }}) · {% endif %}errors: {{ exp.summary.n_errors }}
+
+{% endfor %}
+## Conclusions
+
+{{ conclusions }}

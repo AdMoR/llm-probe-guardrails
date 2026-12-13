@@ -1,0 +1,11 @@
+id: X5_steering
+title: Steering-vector baseline (residual-stream difference of means) vs neuron baking
+run_id: x5_steering
+candidates: data/sad_clown_large/candidates.json
+n_items: 30
+hypothesis: |
+  A dense residual-stream steering vector v_l = mean(h_l(persona prompt) - h_l(vanilla prompt)) added at a single layer is the standard activation-steering
+  baseline. If it also fails to yield persona behaviour in free generation, the limit is the model (0.8B) or the persona-vs-prompt equivalence, not our sparse
+  neuron selection. Two fits: F1 on persona-generated open-question answers teacher-forced under both prompts (60 questions disjoint from the 30 evaluation
+  questions; all answer tokens), F2 on the dataset prompts (last token; fold-held-out, like the neuron selection). Layer in {3,6,...,21}, alpha in {0.5,1,2,4}
+  tuned on folds 0-2 (ppl proxy <= 1.05), evaluated on the X2 dataset (60 items, 900 prompts) for direct comparison with X2.

@@ -1,0 +1,5 @@
+{
+ "0": [{"scope": "item", "target": "SKU000", "pct": 70, "reason": "promo"}],
+ "3": [{"scope": "subcategory", "target": "smartphones", "pct": 40, "reason": "mobile week"}],
+ "11": [{"scope": "site", "target": "*", "pct": 60, "reason": "Black Friday"}]
+}
